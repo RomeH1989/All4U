@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flipp’d 4 All | Cheaper than TEMU!!</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+--flippd-red: #D00000;
+--liquid-glass: rgba(255, 255, 255, 0.08);
+}
+
+body {
+background: radial-gradient(circle at top left, #2a0000, #000000);
+font-family: 'Exo 2', sans-serif;
+color: white;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* LIQUID GLASS EFFECT */
+.liquid-glass {
+background: var(--liquid-glass);
+backdrop-filter: blur(20px) saturate(180%);
+-webkit-backdrop-filter: blur(20px) saturate(180%);
+border: 1px solid rgba(255, 255, 255, 0.2);
+box-shadow: 0 8px 32px 0 rgba(208, 0, 0, 0.2);
+position: relative;
+/* Applying the SVG refraction filter */
+filter: url(#refraction);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.liquid-glass:hover {
+transform: translateY(-5px);
+box-shadow: 0 12px 48px 0 rgba(208, 0, 0, 0.4);
+background: rgba(255, 255, 255, 0.12);
+}
+
+/* FONT LOGIC */
+h1, h2, h3, .price, .bold-tag {
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.description {
+font-style: italic;
+font-weight: 400;
+color: #d1d1d1;
+line-height: 1.5;
+}
+
+/* FLOATING RED BLOBS IN BACKGROUND */
+.blob {
+position: fixed;
+width: 400px;
+height: 400px;
+background: var(--flippd-red);
+filter: blur(120px);
+border-radius: 50%;
+z-index: -1;
+opacity: 0.4;
+animation: move 20s infinite alternate;
+}
+
+@keyframes move {
+from { transform: translate(-10%, -10%); }
+to { transform: translate(50%, 40%); }
+}
+
+.btn-flip {
+background: var(--flippd-red);
+transition: all 0.2s;
+}
+.btn-flip:hover {
+background: #ff0000;
+box-shadow: 0 0 20px #D00000;
+transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<!-- SVG Filter for the Liquid Refraction Look -->
+<svg style="position: absolute; width: 0; height: 0;">
+<filter id="refraction">
+<feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise" />
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="5" />
+</filter>
+</svg>
+
+<div class="blob"></div>
+
+<!-- Header -->
+<header class="p-6 flex justify-between items-center max-w-7xl mx-auto">
+<h1 class="text-3xl tracking-tighter">FLIPP’D <span class="text-red-600 italic">4 ALL</span></h1>
+<nav class="hidden md:flex space-x-8 bold-tag">
+<a href="#" class="hover:text-red-500 transition">TRENDING</a>
+<a href="#" class="hover:text-red-500 transition">FLIPP’D PRICES</a>
+<a href="#" class="hover:text-red-500 transition">WHY US?</a>
+</nav>
+<button class="liquid-glass px-6 py-2 rounded-full bold-tag">MY CART (0)</button>
+</header>
+
+<!-- Hero Section -->
+<section class="text-center py-20 px-4">
+<div class="inline-block liquid-glass py-2 px-6 rounded-full mb-6 border-red-500/50">
+<span class="bold-tag text-red-500">OFFICIAL ANNOUNCEMENT:</span> <span class="bold-tag">I’m cheaper than even TEMU!!</span>
+</div>
+<h2 class="text-6xl md:text-8xl mb-4">STOP OVERPAYING.</h2>
+<p class="description text-xl max-w-2xl mx-auto">
+*We cut the ad budget of the big apps and passed the savings to you. Same factories, smaller prices, faster flips.*
+</p>
+</section>
+
+<!-- Product Grid -->
+<main class="max-w-7xl mx-auto px-6 pb-20">
+<h3 class="text-2xl mb-8 border-l-4 border-red-600 pl-4">DAILY FLIPS</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Item 1 -->
+<div class="liquid-glass p-6 rounded-3xl">
+<div class="bg-black/40 h-64 rounded-2xl mb-4 overflow-hidden relative group">
+<div class="absolute top-2 left-2 bg-red-600 text-xs px-2 py-1 rounded bold-tag">40% CHEAPER THAN TEMU</div>
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=400" alt="Item" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+</div>
+<h3 class="text-xl mb-1">PRO-FLIP HEADSET V2</h3>
+<p class="description text-sm mb-4">
+*Experience noise cancellation that rivals the giants. Sourced directly from the source to eliminate markup.*
+</p>
+<div class="flex justify-between items-center">
+<div>
+<span class="text-2xl price">$12.40</span>
+<span class="text-xs text-gray-400 line-through ml-2">$19.99 (Temu Price)</span>
+</div>
+<button class="btn-flip px-4 py-2 rounded-xl text-sm bold-tag">FLIP IT</button>
+</div>
+</div>
+
+<!-- Item 2 -->
+<div class="liquid-glass p-6 rounded-3xl">
+<div class="bg-black/40 h-64 rounded-2xl mb-4 overflow-hidden relative group">
+<div class="absolute top-2 left-2 bg-red-600 text-xs px-2 py-1 rounded bold-tag">BEAT TEMU BY $5.00</div>
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=400" alt="Item" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+</div>
+<h3 class="text-xl mb-1">LIQUID MINIMALIST WATCH</h3>
+<p class="description text-sm mb-4">
+*Sleek, waterproof, and lighter than your coffee. Why pay for a logo when you can have the quality?*
+</p>
+<div class="flex justify-between items-center">
+<div>
+<span class="text-2xl price">$8.99</span>
+<span class="text-xs text-gray-400 line-through ml-2">$14.50</span>
+</div>
+<button class="btn-flip px-4 py-2 rounded-xl text-sm bold-tag">FLIP IT</button>
+</div>
+</div>
+
+<!-- Item 3 -->
+<div class="liquid-glass p-6 rounded-3xl">
+<div class="bg-black/40 h-64 rounded-2xl mb-4 overflow-hidden relative group">
+<div class="absolute top-2 left-2 bg-red-600 text-xs px-2 py-1 rounded bold-tag">FACTORY DIRECT PRICE</div>
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=400" alt="Item" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+</div>
+<h3 class="text-xl mb-1">HYPER-LITE RUNNERS</h3>
+<p class="description text-sm mb-4">
+*Breathable mesh tech built for the long run. We flipped the logistics to bring you under-factory pricing.*
+</p>
+<div class="flex justify-between items-center">
+<div>
+<span class="text-2xl price">$18.50</span>
+<span class="text-xs text-gray-400 line-through ml-2">$29.00</span>
+</div>
+<button class="btn-flip px-4 py-2 rounded-xl text-sm bold-tag">FLIP IT</button>
+</div>
+</div>
+
+</div>
+</main>
+
+<!-- Comparison Footer -->
+<footer class="liquid-glass border-t-0 p-12 text-center rounded-t-[50px]">
+<h3 class="text-4xl mb-6">WHY ARE WE CHEAPER?</h3>
+<p class="description text-lg max-w-3xl mx-auto mb-8">
+*Temu spends billions on Super Bowl ads and social media influencers. At Flipp’d 4 All, we spend exactly $0 on ads. Our only marketing is you telling your friends how much you saved. We flip the industry on its head.*
+</p>
+<div class="text-red-500 bold-tag text-2xl tracking-widest animate-pulse">
+FLIPP’D 4 ALL &copy; 2026
+</div>
+</footer>
+
+</body>
+</html>
